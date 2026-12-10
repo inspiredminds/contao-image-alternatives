@@ -40,8 +40,8 @@
         "contao-manager-plugin": "InspiredMinds\\ContaoImageAlternatives\\ContaoManager\\Plugin"
     },
     "require-dev": {
-        "contao/easy-coding-standard": "^6.0",
-        "contao/rector": "^1.0"
+        "contao/easy-coding-standard": "*",
+        "contao/rector": "*"
     },
     "config": {
         "allow-plugins": {

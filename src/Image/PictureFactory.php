@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Contao Image Alternatives extension.
- *
- * (c) inspiredminds
- *
- * @license LGPL-3.0-or-later
+ * (c) INSPIRED MINDS
  */
 
 namespace InspiredMinds\ContaoImageAlternatives\Image;
@@ -111,9 +107,11 @@ class PictureFactory implements PictureFactoryInterface
 
                     foreach ($predefinedSize['items'] as $item) {
                         $alternativeSizeName = $size[2].'_alternative_item_'.$index;
+
                         $alternativeSize = $item;
                         $alternativeSize['formats'] = $predefinedSize['formats'] ?? null;
                         $alternativeSize['items'] = [];
+
                         $itemPath = $path;
                         $alternativeFile = null;
 
@@ -152,6 +150,7 @@ class PictureFactory implements PictureFactoryInterface
                         }
 
                         $picture = $this->inner->create($itemImage, [0, 0, $alternativeSizeName]);
+
                         $sources = [...$sources, ...$picture->getSources()];
                         $sources[] = $picture->getImg();
 
@@ -159,6 +158,7 @@ class PictureFactory implements PictureFactoryInterface
                     }
 
                     $alternativeSizeName = $size[2].'_alternative';
+
                     $alternativeSize = $predefinedSize;
                     $alternativeSize['items'] = [];
 
@@ -201,6 +201,7 @@ class PictureFactory implements PictureFactoryInterface
                     foreach ($sizeItems as $sizeItem) {
                         $sizeItem->preCrop = $imageSize->preCrop;
                         $picture = $this->getPicture($file, $sizeItem);
+
                         $sources = [...$sources, ...$picture->getSources()];
                         $sources[] = $picture->getImg();
                     }

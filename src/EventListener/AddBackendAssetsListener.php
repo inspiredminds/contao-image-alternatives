@@ -1,5 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * (c) INSPIRED MINDS
+ */
+
 namespace InspiredMinds\ContaoImageAlternatives\EventListener;
 
 use Contao\CoreBundle\Routing\ScopeMatcher;
