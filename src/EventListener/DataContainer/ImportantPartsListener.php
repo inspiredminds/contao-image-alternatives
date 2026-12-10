@@ -87,12 +87,10 @@ class ImportantPartsListener
         }
 
         $file = FilesModel::findByPath($dc->id);
-
         $file->importantPartX = $importantParts['default']['x'] ?? 0;
         $file->importantPartY = $importantParts['default']['y'] ?? 0;
         $file->importantPartWidth = $importantParts['default']['width'] ?? 0;
         $file->importantPartHeight = $importantParts['default']['height'] ?? 0;
-
         $file->save();
 
         // Remove any invalid entries

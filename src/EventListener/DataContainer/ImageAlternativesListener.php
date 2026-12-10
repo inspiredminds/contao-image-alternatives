@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Contao Image Alternatives extension.
- *
- * (c) inspiredminds
- *
- * @license LGPL-3.0-or-later
+ * (c) INSPIRED MINDS
  */
 
 namespace InspiredMinds\ContaoImageAlternatives\EventListener\DataContainer;
@@ -66,6 +62,7 @@ class ImageAlternativesListener
 
         foreach ($this->alternatives as $alternative) {
             $fieldName = 'alternative_'.StringUtil::standardize($alternative);
+
             $GLOBALS['TL_DCA']['tl_files']['fields'][$fieldName] = [
                 'label' => [$this->translator->trans($alternative, [], 'image_alternatives'), $this->translator->trans('alternative_description', ['%alternative%' => $alternative], 'ContaoImageAlternativesBundle')],
                 'inputType' => 'fileTree',
@@ -125,16 +122,46 @@ class ImageAlternativesListener
         return $options;
     }
 
-    #[AsCallback('tl_image_size_item', 'list.sorting.child_record')]
+    #[AsCallback('tl_image_size_item', 'config.onload')]
+    public function imageSizeItemOnLoadCallback(): void
+    {
+        foreach ([
+            'sorting' => ['child_record_callback', 'imageSizeItemChildRecordCallback'],
+            'label' => ['label_callback', 'imageSizeItemLabelCallback'],
+        ] as $section => [$callbackKey, $method]) {
+            $callback = $GLOBALS['TL_DCA']['tl_image_size_item']['list'][$section][$callbackKey] ?? null;
+
+            if (!\is_array($callback) || 'tl_image_size_item' !== ($callback[0] ?? null)) {
+                continue;
+            }
+
+            $GLOBALS['TL_DCA']['tl_image_size_item']['list'][$section][$callbackKey] = ['contao_image_alternatives.data_container.image_alternatives', $method];
+
+            return;
+        }
+    }
+
     public function imageSizeItemChildRecordCallback(array $row): string
     {
-        $original = (new \tl_image_size_item())->listImageSizeItem($row);
+        $label = (new \tl_image_size_item())->listImageSizeItem($row);
 
-        if ($row['alternative']) {
+        if ($row['alternative'] ?? null) {
             $alternative = $this->translator->trans($row['alternative'], [], 'image_alternatives');
-            $original = str_replace('</div>', ' <span style="color:#999;padding-left:3px">['.$alternative.']</span></div>', $original);
+            $label = str_replace('</div>', ' <span class="tl_gray">['.StringUtil::specialchars($alternative).']</span></div>', $label);
         }
 
-        return $original;
+        return $label;
+    }
+
+    public function imageSizeItemLabelCallback(array $row, string $label): string
+    {
+        $label = (new \tl_image_size_item())->listImageSizeItem($row, $label);
+
+        if ($row['alternative'] ?? null) {
+            $alternative = $this->translator->trans($row['alternative'], [], 'image_alternatives');
+            $label .= ' <span class="tl_gray">['.StringUtil::specialchars($alternative).']</span>';
+        }
+
+        return $label;
     }
 }

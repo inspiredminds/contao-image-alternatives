@@ -35,6 +35,7 @@ class FolderDriver extends FolderParent
             if ($count > 0) {
                 $template = new BackendTemplate('be_importantPartSwitch');
                 $template->alternatives = System::getContainer()->getParameter('contao_image_alternatives.alternatives');
+
                 $row = $template->parse().$row;
             }
         }
